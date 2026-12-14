@@ -167,6 +167,82 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .dialog-back { margin-top: 10px; }
 }
 
+.envelope-scene, .opened-invitation { width: min(100%, 760px); }
+.envelope-button { width: min(74vw, 520px); height: clamp(270px, 39vw, 355px); border-radius: 23px; box-shadow: 0 38px 105px rgba(12,2,5,.5), 0 0 0 8px rgba(189,154,103,.07), inset 0 1px 0 rgba(255,248,238,.3); }
+.envelope-back { border-radius: 23px; background: linear-gradient(145deg, #6c2834 0%, var(--garnet) 45%, #3d101a 100%); }
+.envelope-letter { border-radius: 14px; }
+.envelope-flap { border-radius: 22px 22px 0 0; }
+.envelope-floral-frame { position: absolute; z-index: 5; inset: -4%; width: 108%; height: 108%; object-fit: fill; pointer-events: none; filter: drop-shadow(0 6px 12px rgba(15,2,5,.24)); animation: floral-arrive 1.2s .25s both cubic-bezier(.22,1,.36,1); }
+@keyframes floral-arrive { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: scale(1); } }
+.envelope-seal { display: flex; width: 68px; height: 68px; align-items: center; justify-content: center; border: 1px solid rgba(255,248,238,.7); background: radial-gradient(circle at 32% 25%, #e4c895, var(--gold) 72%); box-shadow: 0 5px 18px rgba(35,5,13,.42), inset 0 1px 3px rgba(255,248,238,.5); }
+.envelope-seal span { color: var(--wine); font: 600 7px/1.25 var(--font-sans), sans-serif; letter-spacing: .12em; text-align: center; }
+.invitation-card { width: min(100%, 700px); min-height: min(430px, 62vh); padding: 48px clamp(24px, 5vw, 58px) 38px; border-radius: 36px; box-shadow: 0 38px 110px rgba(12,2,5,.44), inset 0 1px 0 rgba(255,255,255,.82); }
+.invitation-card::before { inset: 11px; border-radius: 27px; }
+.invitation-card::after { inset: 16px; border-radius: 23px; }
+.card-eyebrow { letter-spacing: .24em; }
+.couple-names { position: relative; z-index: 1; display: grid; width: 100%; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: clamp(10px, 2.3vw, 28px); margin: 19px 0 12px; }
+.couple-name-block { min-width: 0; }
+.couple-name-block h1 { margin: 0; color: var(--wine); font: 400 clamp(42px, 6vw, 66px)/.95 var(--font-cormorant), Georgia, serif; letter-spacing: -.05em; }
+.couple-name-block p { margin: 10px 0 0; color: var(--garnet); font: 400 11px/1.6 var(--font-sans), sans-serif; letter-spacing: .025em; }
+.weds-word { color: var(--gold); font: italic 400 clamp(24px, 4vw, 38px)/1 var(--font-cormorant), Georgia, serif; }
+.card-date { margin-top: 14px; }
+.detail-grid { width: min(100%, 620px); gap: 14px; }
+.detail-card { min-height: 226px; padding: 22px clamp(19px, 3vw, 30px); border-radius: 27px; box-shadow: 0 18px 48px rgba(12,2,5,.2); }
+.detail-card::after { inset: 7px; border-radius: 20px; }
+.detail-label { margin-top: 13px; }
+.detail-card h3 { font-size: clamp(28px, 3.5vw, 38px); }
+.rsvp-card-flower { top: 20px; right: 22px; width: 36px; height: 36px; }
+.rsvp-button { width: auto; min-height: 42px; justify-content: center; gap: 12px; margin-top: auto; padding: 0 20px; }
+.attire-guide { width: min(100%, 620px); margin-top: 24px; padding: 20px 24px 17px; border: 1px solid rgba(189,154,103,.42); border-radius: 22px; background: rgba(255,248,238,.055); text-align: center; backdrop-filter: blur(8px); }
+.attire-guide > .detail-label { margin: 0; color: var(--gold); }
+.attire-guide h3 { margin: 7px 0 16px; color: var(--ivory); font: 400 29px/1 var(--font-cormorant), Georgia, serif; }
+.attire-guide h3 i { color: var(--cream); }
+.attire-columns { display: flex; align-items: center; justify-content: center; gap: 25px; }
+.attire-option { display: flex; align-items: center; gap: 11px; text-align: left; }
+.attire-swatches { display: flex; flex: 0 0 auto; align-items: center; }
+.attire-swatch { display: block; width: 23px; height: 23px; margin-left: -5px; border: 1px solid rgba(255,248,238,.55); border-radius: 50%; box-shadow: inset 0 0 0 3px rgba(255,248,238,.12); }
+.attire-swatch:first-child { margin-left: 0; }
+.attire-swatch-wine { background: var(--wine); }
+.attire-swatch-garnet { background: var(--garnet); }
+.attire-swatch-champagne { background: var(--cream); }
+.attire-swatch-gold { background: var(--gold); }
+.attire-swatch-ivory { background: var(--ivory); }
+.attire-option div { display: flex; flex-direction: column; gap: 3px; }
+.attire-option strong { color: var(--ivory); font-size: 10px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
+.attire-option div span { max-width: 190px; color: var(--cream); font-size: 10px; line-height: 1.55; }
+.attire-divider { width: 1px; height: 29px; background: rgba(189,154,103,.45); }
+.attire-footnote { margin: 14px 0 0; color: var(--cream); font: italic 14px var(--font-cormorant), Georgia, serif; }
+
+@media (max-width: 700px) {
+  .hero-section { padding-inline: 18px; }
+  .envelope-button { width: min(80vw, 420px); height: clamp(240px, 68vw, 295px); }
+  .envelope-seal { width: 59px; height: 59px; }
+  .invitation-card { width: min(100%, 540px); min-height: 340px; padding: 38px 20px 30px; border-radius: 30px; }
+  .couple-names { gap: 7px; margin: 18px 0 10px; }
+  .couple-name-block h1 { font-size: clamp(36px, 10vw, 53px); }
+  .couple-name-block p { margin-top: 8px; font-size: 10px; line-height: 1.5; }
+  .weds-word { font-size: 25px; }
+  .card-date { font-size: 9px; }
+  .detail-grid { width: min(100%, 500px); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .detail-card { min-height: 205px; padding: 20px 17px; border-radius: 23px; }
+  .detail-card h3 { font-size: clamp(25px, 7vw, 34px); }
+  .detail-card::after { inset: 6px; border-radius: 17px; }
+  .detail-link { font-size: 10px; }
+  .rsvp-card-flower { top: 16px; right: 16px; width: 30px; height: 30px; }
+  .rsvp-button { min-height: 39px; padding-inline: 15px; font-size: 9px; }
+  .attire-guide { margin-top: 16px; padding: 17px 12px 14px; }
+  .attire-columns { gap: 11px; }
+  .attire-option { gap: 7px; }
+  .attire-swatch { width: 21px; height: 21px; flex-basis: 21px; }
+  .attire-option div span { max-width: 135px; font-size: 10px; }
+}
+
+@media (max-width: 380px) {
+  .detail-card { padding-inline: 13px; }
+  .detail-card h3 { font-size: 26px; }
+  .attire-option div span { max-width: 112px; font-size: 10px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }

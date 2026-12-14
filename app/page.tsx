@@ -61,7 +61,8 @@ export default function Home() {
                 <span className="envelope-back" />
                 <span className="envelope-letter"><Flower2 size={20} strokeWidth={1.2} /><span>A <i>&</i> W</span></span>
                 <span className="envelope-flap" />
-                <span className="envelope-seal"><Flower2 size={18} strokeWidth={1.2} /></span>
+                <img className="envelope-floral-frame" src="/images/envelope-lily-border.png" alt="" aria-hidden="true" />
+                <span className="envelope-seal"><span>AMARA<br />&<br />WILLIAM</span></span>
               </motion.button>
               <p className="envelope-prompt">A little something for you</p>
               <motion.span className="scroll-cue" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .8 }}><span>OPEN YOUR INVITATION</span><span className="scroll-cue-line" /></motion.span>
@@ -70,8 +71,12 @@ export default function Home() {
             <motion.div className="opened-invitation" key="invitation" initial={{ opacity: 0, y: 40, scale: .88, rotateX: -8 }} animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }} transition={{ duration: .9, ease: [0.22, 1, .36, 1] }}>
               <motion.div className="invitation-card" layoutId="invitation-card">
                 <div className="card-ornament" aria-hidden="true"><span /><Flower2 size={20} strokeWidth={1.2} /><span /></div>
-                <p className="card-eyebrow">WITH FULL HEARTS</p>
-                <h1 id="hero-title" className="font-serif">Amara <i>weds</i><br />William</h1>
+                <p className="card-eyebrow">TOGETHER WITH THEIR FAMILIES</p>
+                <div className="couple-names" id="hero-title">
+                  <div className="couple-name-block"><h1 className="font-serif">Amara</h1><p>Charlotte Grace Bennett<br />&amp; Samuel Edward Bennett</p></div>
+                  <span className="weds-word">weds</span>
+                  <div className="couple-name-block"><h1 className="font-serif">William</h1><p>Eleanor Rose Whitmore<br />&amp; Henry James Whitmore</p></div>
+                </div>
                 <p className="card-date">{weddingDate}</p>
               </motion.div>
               <motion.a className="scroll-cue" href="#celebration" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .55 }}><span>THE CELEBRATION</span><span className="scroll-cue-line" /></motion.a>
@@ -103,6 +108,17 @@ export default function Home() {
             </motion.button>
           </motion.article>
         </div>
+
+        <motion.aside className="attire-guide" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.8 }} aria-label="Wedding attire color palette">
+          <p className="detail-label">A NOTE ON ATTIRE</p>
+          <h3>Dress in <i>celebration.</i></h3>
+          <div className="attire-columns">
+            <div className="attire-option"><span className="attire-swatches" aria-hidden="true"><i className="attire-swatch attire-swatch-wine" /><i className="attire-swatch attire-swatch-garnet" /><i className="attire-swatch attire-swatch-champagne" /></span><div><strong>For men</strong><span>Wine #320B13 · Garnet #5D1825 · Champagne #F1E5D2</span></div></div>
+            <span className="attire-divider" aria-hidden="true" />
+            <div className="attire-option"><span className="attire-swatches" aria-hidden="true"><i className="attire-swatch attire-swatch-gold" /><i className="attire-swatch attire-swatch-ivory" /><i className="attire-swatch attire-swatch-garnet" /></span><div><strong>For women</strong><span>Gold #BD9A67 · Ivory #FFF8EE · Garnet #5D1825</span></div></div>
+          </div>
+          <p className="attire-footnote">Kindly leave white and ivory for the couple.</p>
+        </motion.aside>
       </section>
 
       <footer className="site-footer">
