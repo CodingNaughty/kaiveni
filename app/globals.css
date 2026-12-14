@@ -11,9 +11,9 @@
 :root {
   --pearl: #f3f5f7;
   --midnight: #19263e;
-  --slate: #718097;
+  --slate: #596a80;
   --ice: #dce7f0;
-  --silver: #aebbc8;
+  --silver: #8999ab;
   color-scheme: light;
 }
 
@@ -124,11 +124,12 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--slate); outline
   .rsvp-back { margin-bottom: 28px; }
   .scene-footer { bottom: 24px; }
 }
-@media (max-height: 720px) and (min-width: 541px) {
-  .invitation-scene { padding-top: 45px; padding-bottom: 48px; }
+@media (max-height: 720px) {
+  .invitation-scene { overflow-x: hidden; overflow-y: auto; padding-top: 42px; padding-bottom: 26px; }
   .invitation-card { min-height: 550px; padding-top: 43px; }
   .card-monogram { margin-bottom: 14px; }
   .card-content h1 { margin-top: 15px; }
+  .scene-footer { position: relative; bottom: auto; margin-top: 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
