@@ -7,7 +7,7 @@ const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500", "6
 
 export const metadata: Metadata = {
   title: "Amara & William — Wedding Invitation",
-  description: "You’re invited to celebrate Amara and William in Malé on 19 June 2027.",
+    description: "A cinematic, intimate wedding invitation for Amara and William in Malé on 19 June 2027.",
   openGraph: {
     title: "Amara & William — Wedding Invitation",
     description: "Join Amara and William in Malé on 19 June 2027.",

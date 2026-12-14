@@ -39,6 +39,8 @@ export default function Home() {
       <div className="scene-grain" aria-hidden="true" />
       <div className="scene-glow scene-glow-one" aria-hidden="true" />
       <div className="scene-glow scene-glow-two" aria-hidden="true" />
+      <motion.img className="floral-art floral-art-one" src="/images/white-lilies.png" alt="" aria-hidden="true" animate={{ y: [0, 10, 0], rotate: [-28, -25, -28] }} transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }} />
+      <motion.img className="floral-art floral-art-two" src="/images/white-lilies.png" alt="" aria-hidden="true" animate={{ y: [0, -9, 0], rotate: [152, 149, 152] }} transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }} />
 
       <AnimatePresence mode="wait">
         {!opened ? (
@@ -46,7 +48,7 @@ export default function Home() {
             <p className="scene-overline">A LITTLE SOMETHING FOR YOU</p>
             <motion.button className="envelope-button" onClick={() => setOpened(true)} aria-label="Open your wedding invitation" whileHover={{ y: -8, rotate: -1 }} whileTap={{ scale: 0.97 }} animate={{ y: [0, -11, 0], rotate: [0, 1.2, 0] }} transition={{ y: { duration: 3.2, repeat: Infinity, ease: "easeInOut" }, rotate: { duration: 4.8, repeat: Infinity, ease: "easeInOut" } }}>
               <span className="envelope-shadow" />
-              <span className="envelope-body"><span className="envelope-flap" /><span className="envelope-lip" /><span className="envelope-letter">A <i>&</i> W</span><span className="wax-seal"><span>♡</span></span></span>
+              <span className="envelope-body"><span className="envelope-flap" /><span className="envelope-lip" /><span className="envelope-letter">A <i>&</i> W</span><span className="wax-seal"><span>A</span></span></span>
             </motion.button>
             <button className="open-hint" onClick={() => setOpened(true)}>Tap to open <ArrowDown size={14} /></button>
             <p className="scene-signature">AMARA <span>·</span> WILLIAM</p>
@@ -59,7 +61,7 @@ export default function Home() {
               <button className="card-close" onClick={() => setOpened(false)} aria-label="Close invitation"><X size={17} /></button>
 
               {!showRsvp ? (
-                <motion.div className="card-content" key="details" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12 }}>
+                <motion.div className="card-content" key="details" initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.18 }} transition={{ delay: 0.14, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}>
                   <span className="card-monogram">A <i>&</i> W</span>
                   <span className="card-kicker">TOGETHER WITH THEIR FAMILIES</span>
                   <h1 className="font-serif">Amara <i>&</i><br />William</h1>
@@ -72,7 +74,7 @@ export default function Home() {
                   <p className="card-deadline">PLEASE REPLY BY 1 JUNE 2027</p>
                 </motion.div>
               ) : (
-                <motion.div className="rsvp-content" key="rsvp" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}>
+                <motion.div className="rsvp-content" key="rsvp" initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.18 }} transition={{ duration: 0.7 }}>
                   <button className="rsvp-back" onClick={() => { setShowRsvp(false); setSent(false); setError(""); }}><ArrowLeft size={14} /> BACK TO INVITATION</button>
                   <span className="card-kicker">A SEAT IS WAITING FOR YOU</span>
                   <h2>Will you <i>join us?</i></h2>
