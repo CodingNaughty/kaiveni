@@ -2,12 +2,12 @@
 
 import { useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowUpRight, Check, Flower2, MapPin, X } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowUpRight, Check, MapPin, X } from "lucide-react";
 
 const weddingDate = "Saturday, 19 June 2027";
-const flowers = ["flower-left", "flower-right", "flower-lower-left", "flower-lower-right", "flower-card"];
 
 export default function Home() {
+  const [opened, setOpened] = useState(false);
   const [showRsvp, setShowRsvp] = useState(false);
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
@@ -35,106 +35,68 @@ export default function Home() {
   }
 
   return (
-    <main className="wedding-site font-sans">
-      <div className="site-grain" aria-hidden="true" />
-      {flowers.map((flower, index) => (
-        <motion.img
-          key={flower}
-          className={`lily-spray ${flower}`}
-          src="/images/white-lilies.png"
-          alt=""
-          aria-hidden="true"
-          initial={{ opacity: 0, y: 24, rotate: index % 2 === 0 ? -8 : 8 }}
-          whileInView={{ opacity: 1, y: 0, rotate: index % 2 === 0 ? -4 : 4 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 1.1, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-        />
-      ))}
+    <main className="invitation-scene font-sans">
+      <div className="scene-grain" aria-hidden="true" />
+      <div className="scene-glow scene-glow-one" aria-hidden="true" />
+      <div className="scene-glow scene-glow-two" aria-hidden="true" />
+      <motion.img className="floral-art floral-art-one" src="/images/white-lilies.png" alt="" aria-hidden="true" animate={{ y: [0, 10, 0], rotate: [-28, -25, -28] }} transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }} />
+      <motion.img className="floral-art floral-art-two" src="/images/white-lilies.png" alt="" aria-hidden="true" animate={{ y: [0, -9, 0], rotate: [152, 149, 152] }} transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }} />
 
-      <header className="site-header">
-        <a className="wordmark" href="#top" aria-label="Amara and William wedding invitation">
-          <Flower2 size={18} strokeWidth={1.3} aria-hidden="true" />
-          <span>A <i>&</i> W</span>
-        </a>
-        <a className="header-date" href="#celebration">19 JUNE 2027 <ArrowUpRight size={14} /></a>
-      </header>
-
-      <section className="hero-section" id="top" aria-labelledby="hero-title">
-        <div className="hero-caption"><span className="caption-line" /> A DAY TO REMEMBER <span className="caption-line" /></div>
-        <motion.div
-          className="invitation-card"
-          initial={{ opacity: 0, y: 44, scale: 0.97, rotateX: 7 }}
-          animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
-          transition={{ duration: 1.1, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <div className="card-ornament" aria-hidden="true"><span /><Flower2 size={20} strokeWidth={1.2} /><span /></div>
-          <h1 id="hero-title" className="font-serif">Amara <i>weds</i><br />William</h1>
-          <p className="card-date">{weddingDate}</p>
-        </motion.div>
-        <motion.a className="scroll-cue" href="#celebration" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.15 }}>
-          <span>THE CELEBRATION</span><span className="scroll-cue-line" />
-        </motion.a>
-      </section>
-
-      <section className="celebration-section" id="celebration" aria-label="Wedding celebration details">
-        <motion.div className="section-intro" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.35 }} transition={{ duration: 0.8 }}>
-          <span className="section-kicker"><Flower2 size={15} /> A LITTLE MORE</span>
-          <h2>We saved you<br /><i>a place.</i></h2>
-        </motion.div>
-
-        <div className="detail-grid">
-          <motion.article className="detail-card venue-card" initial={{ opacity: 0, y: 32 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.85, delay: 0.08 }}>
-            <span className="detail-icon"><MapPin size={20} strokeWidth={1.4} /></span>
-            <p className="detail-label">WHERE WE&apos;LL MEET</p>
-            <h3>The Garden<br />Pavilion</h3>
-            <p className="detail-copy">Malé, Maldives<br />Four o&apos;clock in the afternoon</p>
-            <a className="detail-link" href="https://maps.google.com/?q=Male+Maldives" target="_blank" rel="noreferrer">Find your way <ArrowUpRight size={16} /></a>
-          </motion.article>
-
-          <motion.article className="detail-card rsvp-card" initial={{ opacity: 0, y: 32 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.85, delay: 0.2 }}>
-            <div className="rsvp-card-flower" aria-hidden="true"><Flower2 size={28} strokeWidth={1} /></div>
-            <p className="detail-label">SAVE A SEAT FOR US</p>
-            <h3>Will you<br /><i>be there?</i></h3>
-            <p className="detail-copy">Let us know if we can celebrate together.</p>
-            <motion.button className="rsvp-button" type="button" onClick={() => { setShowRsvp(true); setSent(false); setError(""); }} whileHover={{ y: -3 }} whileTap={{ scale: 0.98 }}>
-              RSVP <ArrowUpRight size={17} />
+      <AnimatePresence mode="wait">
+        {!opened ? (
+          <motion.section key="envelope" className="envelope-stage" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, scale: 1.06, filter: "blur(8px)" }} transition={{ duration: 0.55 }} aria-label="Wedding invitation">
+            <p className="scene-overline">A LITTLE SOMETHING FOR YOU</p>
+            <motion.button className="envelope-button" onClick={() => setOpened(true)} aria-label="Open your wedding invitation" whileHover={{ y: -8, rotate: -1 }} whileTap={{ scale: 0.97 }} animate={{ y: [0, -11, 0], rotate: [0, 1.2, 0] }} transition={{ y: { duration: 3.2, repeat: Infinity, ease: "easeInOut" }, rotate: { duration: 4.8, repeat: Infinity, ease: "easeInOut" } }}>
+              <span className="envelope-shadow" />
+              <span className="envelope-body"><span className="envelope-flap" /><span className="envelope-lip" /><span className="envelope-letter">A <i>&</i> W</span><span className="wax-seal"><span>A</span></span></span>
             </motion.button>
-          </motion.article>
-        </div>
-        <p className="reply-note">A little note by 1 June would be lovely.</p>
-      </section>
+            <button className="open-hint" onClick={() => setOpened(true)}>Tap to open <ArrowDown size={14} /></button>
+            <p className="scene-signature">AMARA <span>·</span> WILLIAM</p>
+          </motion.section>
+        ) : (
+          <motion.section key="invitation" className="card-stage" initial={{ opacity: 0, scale: 0.72, rotateX: 14, y: 55, filter: "blur(12px)" }} animate={{ opacity: 1, scale: 1, rotateX: 0, y: 0, filter: "blur(0px)" }} exit={{ opacity: 0, scale: 0.96, y: 20 }} transition={{ type: "spring", stiffness: 95, damping: 18, mass: 0.9 }}>
+            <article className="invitation-card">
+              <div className="card-glass-shine" aria-hidden="true" />
+              <button className="back-button" onClick={() => { setOpened(false); setShowRsvp(false); }}><ArrowLeft size={15} /> THE ENVELOPE</button>
+              <button className="card-close" onClick={() => setOpened(false)} aria-label="Close invitation"><X size={17} /></button>
 
-      <footer className="site-footer">
-        <span>WITH LOVE, AMARA &amp; WILLIAM</span>
-        <Flower2 size={15} strokeWidth={1.3} aria-hidden="true" />
-        <span>19 · 06 · 2027</span>
-      </footer>
-
-      <AnimatePresence>
-        {showRsvp && (
-          <motion.div className="rsvp-overlay" role="presentation" onKeyDown={(event) => { if (event.key === "Escape") setShowRsvp(false); }} onMouseDown={(event) => { if (event.target === event.currentTarget) setShowRsvp(false); }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <motion.section className="rsvp-dialog" role="dialog" aria-modal="true" aria-labelledby="rsvp-title" initial={{ opacity: 0, y: 28, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 18, scale: 0.98 }} transition={{ duration: 0.35 }}>
-              <button className="dialog-close" type="button" onClick={() => setShowRsvp(false)} aria-label="Close RSVP"><X size={18} /></button>
-              <span className="dialog-flower"><Flower2 size={22} strokeWidth={1.2} /></span>
-              <p className="detail-label">A NOTE BACK TO US</p>
-              <h2 id="rsvp-title">Will you <i>join us?</i></h2>
-              {sent ? (
-                <div className="rsvp-success" role="status"><span><Check size={20} /></span><h3>Thank you, {form.name.split(" ")[0]}.</h3><p>Your reply is safely with us. We can&apos;t wait to celebrate.</p></div>
+              {!showRsvp ? (
+                <motion.div className="card-content" key="details" initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.18 }} transition={{ delay: 0.14, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}>
+                  <span className="card-monogram">A <i>&</i> W</span>
+                  <span className="card-kicker">TOGETHER WITH THEIR FAMILIES</span>
+                  <h1 className="font-serif">Amara <i>&</i><br />William</h1>
+                  <p className="card-invite-copy">would love for you to be there<br />as they begin their forever.</p>
+                  <div className="card-rule"><span>✳</span></div>
+                  <p className="card-date">{weddingDate}</p>
+                  <p className="card-time">FOUR O’CLOCK IN THE AFTERNOON</p>
+                  <a className="venue-link" href="https://maps.google.com/?q=Male+Maldives" target="_blank" rel="noreferrer"><span className="venue-icon"><MapPin size={17} /></span><span><strong>The Garden Pavilion</strong><small>Malé, Maldives</small></span><ArrowUpRight className="venue-arrow" size={16} /></a>
+                  <button className="rsvp-cta" onClick={() => setShowRsvp(true)}>Kindly reply <span>RSVP</span><ArrowUpRight size={16} /></button>
+                  <p className="card-deadline">PLEASE REPLY BY 1 JUNE 2027</p>
+                </motion.div>
               ) : (
-                <form className="rsvp-form" onSubmit={submitRsvp}>
-                  <label>Your name<input autoFocus required minLength={2} maxLength={100} autoComplete="name" value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} placeholder="Name on your invitation" /></label>
-                  <label>Email address<input type="email" required maxLength={254} autoComplete="email" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} placeholder="you@example.com" /></label>
-                  <label>Will you be with us?<select value={form.attendance} onChange={(event) => setForm({ ...form, attendance: event.target.value })}><option value="joyfully-accepts">Yes, with joy</option><option value="regretfully-declines">I’ll be there in spirit</option></select></label>
-                  <label>Number of guests<select value={form.guests} onChange={(event) => setForm({ ...form, guests: event.target.value })}>{[1, 2, 3, 4, 5, 6].map((count) => <option key={count} value={count}>{count} {count === 1 ? "guest" : "guests"}</option>)}</select></label>
-                  {error && <p className="rsvp-error" role="alert">{error}</p>}
-                  <button className="rsvp-submit" type="submit" disabled={sending}>{sending ? "Sending…" : "Send your reply"}<ArrowUpRight size={16} /></button>
-                </form>
+                <motion.div className="rsvp-content" key="rsvp" initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.18 }} transition={{ duration: 0.7 }}>
+                  <button className="rsvp-back" onClick={() => { setShowRsvp(false); setSent(false); setError(""); }}><ArrowLeft size={14} /> BACK TO INVITATION</button>
+                  <span className="card-kicker">A SEAT IS WAITING FOR YOU</span>
+                  <h2>Will you <i>join us?</i></h2>
+                  {sent ? (
+                    <div className="rsvp-success" role="status"><span><Check size={20} /></span><h3>Thank you, {form.name.split(" ")[0]}.</h3><p>Your reply is safely with us. We can’t wait to celebrate.</p></div>
+                  ) : (
+                    <form className="rsvp-form" onSubmit={submitRsvp}>
+                      <label>Your name<input required minLength={2} maxLength={100} autoComplete="name" value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} placeholder="Name on your invitation" /></label>
+                      <label>Email address<input type="email" required maxLength={254} autoComplete="email" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} placeholder="you@example.com" /></label>
+                      <label>With joy, you’ll<select value={form.attendance} onChange={(event) => setForm({ ...form, attendance: event.target.value })}><option value="joyfully-accepts">Be there</option><option value="regretfully-declines">Miss the celebration</option></select></label>
+                      <label>Number of guests<select value={form.guests} onChange={(event) => setForm({ ...form, guests: event.target.value })}>{[1, 2, 3, 4, 5, 6].map((count) => <option key={count} value={count}>{count} {count === 1 ? "guest" : "guests"}</option>)}</select></label>
+                      {error && <p className="rsvp-error" role="alert">{error}</p>}
+                      <button className="rsvp-submit" type="submit" disabled={sending}>{sending ? "Sending…" : "Send with love"}<ArrowUpRight size={16} /></button>
+                    </form>
+                  )}
+                </motion.div>
               )}
-              <button className="dialog-back" type="button" onClick={() => setShowRsvp(false)}><ArrowLeft size={14} /> BACK TO THE INVITATION</button>
-            </motion.section>
-          </motion.div>
+            </article>
+          </motion.section>
         )}
       </AnimatePresence>
+      <footer className="scene-footer"><span>19 · 06 · 2027</span><span className="footer-dot" /><span>MADE WITH LOVE</span></footer>
     </main>
   );
 }
